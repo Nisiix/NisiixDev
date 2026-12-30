@@ -191,7 +191,7 @@ useLetterFall(pageRoot)
 .project-name {
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-white);
   margin-bottom: 12px;
 }
@@ -216,7 +216,7 @@ useLetterFall(pageRoot)
   padding: 5px 14px;
   background: var(--bg-tertiary);
   border: 1px solid var(--border-subtle);
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   color: var(--text-muted);
   font-size: var(--text-xs);
   font-weight: 500;
@@ -236,12 +236,13 @@ useLetterFall(pageRoot)
   gap: 10px;
   padding: 12px 28px;
   background: transparent;
-  color: var(--accent, var(--gold));
+  /* colore del progetto, avvicinato a quello del testo per restare leggibile nei due temi */
+  color: color-mix(in srgb, var(--accent, var(--gold)) 58%, var(--text-primary));
   font-weight: 600;
   font-size: var(--text-md);
   letter-spacing: 0.3px;
   border: 1px solid color-mix(in srgb, var(--accent, var(--gold)) 35%, transparent);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-btn);
   cursor: pointer;
   transition: 0.3s var(--ease-smooth);
   transition-property: var(--transition-props);

@@ -4,7 +4,7 @@
     - griglia disegnata su canvas, con parallasse
     - blocchi della griglia che si alzano in 3D, ognuno in un momento diverso dello scroll
     - in cima alla home i blocchi scrivono NISIIX, lettera per lettera, all'arrivo sulla pagina
-    - bagliori dorati che attraversano lo schermo
+    - bagliori colorati che attraversano lo schermo
   -->
   <div class="scroll-bg" aria-hidden="true">
     <canvas ref="canvas" class="bg-canvas"></canvas>
@@ -91,10 +91,37 @@ const WORD_EASE = 0.2 // i blocchi della scritta salgono un po' più rapidi
 const WORD_H = 5 // righe di ogni lettera
 const WORD_RAISE = 1 // righe di cui la scritta sta più in alto rispetto al centro dello spazio vuoto
 
-// Colori per tema: griglia, facce dei blocchi (oro), tetto, bordo del tetto
+// Colori per tema: griglia e lacche dei cubi, una per lettera (e a caso per i cubi sparsi).
+// roof/roof2 = tetto e suo riflesso, sides = facce [alto, destra, basso, sinistra], edge = spigoli
 const PALETTES = {
-  dark: { grid: 'rgba(255, 255, 255, 0.03)', side: '212, 175, 55', sideBoost: 1, roof: '24, 22, 16', edge: '212, 175, 55' },
-  light: { grid: 'rgba(0, 0, 0, 0.05)', side: '176, 138, 30', sideBoost: 2.2, roof: '242, 236, 219', edge: '143, 111, 18' }
+  dark: { grid: 'rgba(255,255,255,.055)', tints: [
+      { roof: '#ff5a5f', roof2: '#ff8583', sides: ['#ffb3ad', '#c22f3b', '#96202c', '#e0454e'], edge: '#ffa29d' },
+      { roof: '#ffd23f', roof2: '#ffe17c', sides: ['#fff0b5', '#cf9f12', '#a57c08', '#ebbb28'], edge: '#ffeaa0' },
+      { roof: '#3fcf84', roof2: '#72e2a7', sides: ['#b2f2d0', '#239a5c', '#187746', '#33b772'], edge: '#a5efc7' },
+      { roof: '#4d9bff', roof2: '#80b8ff', sides: ['#b9d7ff', '#256bc6', '#194f98', '#3b86e6'], edge: '#abcfff' }
+    ] },
+  light: { grid: 'rgba(90,50,0,.10)', tints: [
+      { roof: '#ee3f46', roof2: '#ff6a6a', sides: ['#ff9a94', '#b91f2b', '#94121f', '#d6303a'], edge: '#a01824' },
+      { roof: '#2f6bf2', roof2: '#5c8dff', sides: ['#9ab8ff', '#1b49b8', '#123893', '#2a5cd3'], edge: '#163f9f' },
+      { roof: '#1f9d57', roof2: '#3dbd75', sides: ['#86dcab', '#127340', '#0b5a30', '#1a8a4c'], edge: '#0f6437' },
+      { roof: '#8a3fd1', roof2: '#a765e6', sides: ['#cfa5f5', '#64279e', '#4d1b7d', '#7a35bb'], edge: '#551f89' }
+    ] }
+}
+// I cubi sparsi passano dietro ai testi della pagina: la lacca è mescolata al colore del fondo
+// (bg, come --bg-primary), così restano colorati ma il testo sopra si legge sempre
+const SOFT = { dark: { bg: '#3a1f4f', mix: 0.7 }, light: { bg: '#ffdc5e', mix: 0.7 } }
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+function soften(t, { bg, mix }) {
+  const base = rgb(bg)
+  const blend = (hex) => `rgb(${rgb(hex).map((v, i) => Math.round(v * (1 - mix) + base[i] * mix)).join(', ')})`
+  return { roof: blend(t.roof), roof2: blend(t.roof2), sides: t.sides.map(blend), edge: blend(t.edge) }
+}
+for (const name of Object.keys(PALETTES)) PALETTES[name].soft = PALETTES[name].tints.map((t) => soften(t, SOFT[name]))
+
+// Colori di un cubo: pieni per le lettere, attenuati per i cubi sparsi
+const lacquer = (tint, soft) => {
+  const { tints, soft: softTints } = PALETTES[theme.value]
+  return (soft ? softTints : tints)[tint % tints.length]
 }
 
 let ctx = null
@@ -278,7 +305,7 @@ function fxBlocks(now, blocks, cx, cy) {
     const x = c.col * CELL
     const y = c.row * CELL - gridScroll + fall
     if (y > height + CELL) continue
-    blocks.push({ x, y, lift: c.lift, dist: Math.hypot(x + CELL / 2 - cx, y + CELL / 2 - cy), spin: null })
+    blocks.push({ x, y, lift: c.lift, dist: Math.hypot(x + CELL / 2 - cx, y + CELL / 2 - cy), spin: null, tint: wordCells?.get(`${c.col}:${c.row}`)?.letter ?? 0 })
   }
   return true
 }
@@ -444,7 +471,7 @@ function draw() {
       const cell = wordCells?.get(key)
       const angle = cell ? angles[cell.letter] : 0
       const spin = angle ? { angle, axis: (wordLetters[cell.letter].col + wordLetters[cell.letter].w / 2) * CELL } : null
-      blocks.push({ x, y, lift: next, dist, spin })
+      blocks.push({ x, y, lift: next, dist, spin, tint: cell ? cell.letter : Math.floor(hash(col, row, 4) * 4), soft: !cell })
     }
   }
   // dimentica i blocchi usciti dallo schermo
@@ -459,7 +486,22 @@ function draw() {
   return animating
 }
 
-function drawBlock({ x, y, lift }, cx, cy) {
+const poly = (pts) => {
+  ctx.beginPath()
+  ctx.moveTo(pts[0][0], pts[0][1])
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1])
+  ctx.closePath()
+}
+// Tetto laccato: un riflesso chiaro in diagonale, poi tinta piena
+function roofFill(t, pts) {
+  const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[2][0], pts[2][1])
+  g.addColorStop(0, t.roof2)
+  g.addColorStop(0.42, t.roof)
+  g.addColorStop(1, t.roof)
+  return g
+}
+
+function drawBlock({ x, y, lift, tint, soft }, cx, cy) {
   const base = [
     [x, y],
     [x + CELL, y],
@@ -467,41 +509,28 @@ function drawBlock({ x, y, lift }, cx, cy) {
     [x, y + CELL]
   ]
   const top = base.map(([px, py]) => project(px, py, lift, cx, cy))
+  const t = lacquer(tint, soft)
   // i blocchi bassi (come quelli della scritta) restano ben visibili
-  const strength = Math.min(lift / (MAX_LIFT * 0.3), 1)
-  const pal = PALETTES[theme.value]
-
-  // Facce laterali: più chiare quelle rivolte verso l'alto (luce dall'alto)
+  ctx.globalAlpha = Math.min(lift / (MAX_LIFT * 0.3), 1)
   for (let i = 0; i < 4; i++) {
     const j = (i + 1) % 4
-    const light = i === 0 ? 0.2 : i === 3 ? 0.14 : i === 1 ? 0.09 : 0.06
-    ctx.beginPath()
-    ctx.moveTo(base[i][0], base[i][1])
-    ctx.lineTo(base[j][0], base[j][1])
-    ctx.lineTo(top[j][0], top[j][1])
-    ctx.lineTo(top[i][0], top[i][1])
-    ctx.closePath()
-    ctx.fillStyle = `rgba(${pal.side}, ${light * pal.sideBoost * strength})`
+    poly([base[i], base[j], top[j], top[i]])
+    ctx.fillStyle = t.sides[i]
     ctx.fill()
   }
-
-  // Tetto
-  ctx.beginPath()
-  ctx.moveTo(top[0][0], top[0][1])
-  for (let i = 1; i < 4; i++) ctx.lineTo(top[i][0], top[i][1])
-  ctx.closePath()
-  ctx.fillStyle = `rgba(${pal.roof}, ${0.96 * strength})`
+  poly(top)
+  ctx.fillStyle = roofFill(t, top)
   ctx.fill()
-  ctx.strokeStyle = `rgba(${pal.edge}, ${0.6 * strength})`
+  ctx.strokeStyle = t.edge
   ctx.lineWidth = 1
   ctx.stroke()
+  ctx.globalAlpha = 1
 }
 
 // Blocco in rotazione: scatola 3D girata attorno all'asse verticale della lettera,
 // facce disegnate dalla più lontana alla più vicina
-function drawSpinningBlock({ x, y, lift, spin }, cx, cy) {
-  const strength = Math.min(lift / (MAX_LIFT * 0.3), 1)
-  const pal = PALETTES[theme.value]
+function drawSpinningBlock({ x, y, lift, spin, tint }, cx, cy) {
+  const t = lacquer(tint)
   const depth = CELL * BOX_DEPTH
   const cos = Math.cos(spin.angle)
   const sin = Math.sin(spin.angle)
@@ -528,31 +557,22 @@ function drawSpinningBlock({ x, y, lift, spin }, cx, cy) {
   ]
   for (let i = 0; i < 4; i++) {
     const j = (i + 1) % 4
-    const light = i === 0 ? 0.2 : i === 3 ? 0.14 : i === 1 ? 0.09 : 0.06
-    faces.push({ pts: [base[i], base[j], top[j], top[i]], light })
+    faces.push({ pts: [base[i], base[j], top[j], top[i]], side: i })
   }
   for (const f of faces) f.z = f.pts.reduce((sum, p) => sum + p.z, 0) / 4
   faces.sort((a, b) => a.z - b.z)
 
   ctx.lineWidth = 1
+  ctx.strokeStyle = t.edge
+  ctx.globalAlpha = Math.min(lift / (MAX_LIFT * 0.3), 1)
   for (const f of faces) {
-    ctx.beginPath()
-    ctx.moveTo(f.pts[0].sx, f.pts[0].sy)
-    for (let i = 1; i < 4; i++) ctx.lineTo(f.pts[i].sx, f.pts[i].sy)
-    ctx.closePath()
-    if (f.roof) {
-      ctx.fillStyle = `rgba(${pal.roof}, ${0.96 * strength})`
-      ctx.fill()
-      ctx.strokeStyle = `rgba(${pal.edge}, ${0.6 * strength})`
-      ctx.stroke()
-    } else {
-      // le facce laterali, ora visibili di lato, un po' più piene
-      ctx.fillStyle = `rgba(${pal.side}, ${Math.min(f.light * 2.5 * pal.sideBoost, 0.9) * strength})`
-      ctx.fill()
-      ctx.strokeStyle = `rgba(${pal.edge}, ${0.35 * strength})`
-      ctx.stroke()
-    }
+    const pts = f.pts.map((p) => [p.sx, p.sy])
+    poly(pts)
+    ctx.fillStyle = f.roof ? roofFill(t, pts) : t.sides[f.side]
+    ctx.fill()
+    ctx.stroke()
   }
+  ctx.globalAlpha = 1
 }
 
 // Disegna a ogni fotogramma solo finché qualcosa si muove

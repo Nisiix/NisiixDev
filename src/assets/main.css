@@ -1,56 +1,58 @@
 /* ============================================
    Nisiix Dev — Global Styles
-   Tema scuro (predefinito): grigi, neri, bianco + accenti oro
-   Tema chiaro: [data-theme='light'] su <html>, stessi nomi di variabile
+   Design system "Costruzioni": cubi giocattolo laccati, una tinta per lettera.
+   Tema scuro (predefinito): melanzana con accento giallo (--gold).
+   Tema chiaro: [data-theme='light'] su <html>, giallo pieno con accento rosso, stessi nomi di variabile.
+   I colori dei cubi dello sfondo stanno in ScrollBackground.vue (PALETTES).
    ============================================ */
 
 /* ---------- CSS Custom Properties ---------- */
 :root {
   /* Background scale */
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #111111;
-  --bg-tertiary: #1a1a1a;
-  --bg-card: #141414;
-  --bg-card-hover: #1e1e1e;
-  --bg-surface: #0f0f0f;
+  --bg-primary: #3a1f4f;
+  --bg-secondary: #43265b;
+  --bg-tertiary: #573473;
+  --bg-card: #4d2d67;
+  --bg-card-hover: #593678;
+  --bg-surface: #3a1f4f;
 
   /* Text scale */
-  --text-primary: #f5f5f5;
-  --text-secondary: #b0b0b0;
-  --text-muted: #8a8a8a; /* contrasto AA sul fondo scuro */
-  --text-white: #ffffff;
+  --text-primary: #fff6e6;
+  --text-secondary: #ead8f2;
+  --text-muted: #d0b8dd; /* contrasto AA sul fondo scuro */
+  --text-white: #fff;
 
-  /* Gold accent */
-  --gold: #D4AF37;
-  --gold-light: #E8C84A;
-  --gold-dark: #B8962E;
-  --gold-glow: rgba(212, 175, 55, 0.25);
-  --gold-subtle: rgba(212, 175, 55, 0.08);
+  /* Accento: il nome resta --gold per tutto il sito (giallo sullo scuro, rosso sul chiaro) */
+  --gold: #ffd23f;
+  --gold-light: #ffe17c;
+  --gold-dark: #cf9f12;
+  --gold-glow: color-mix(in srgb, var(--gold) 25%, transparent);
+  --gold-subtle: color-mix(in srgb, var(--gold) 10%, transparent);
 
   /* Borders */
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-medium: rgba(255, 255, 255, 0.1);
-  --border-gold: rgba(212, 175, 55, 0.3);
+  --border-subtle: rgba(255,255,255,.12);
+  --border-medium: rgba(255,255,255,.24);
+  --border-gold: color-mix(in srgb, var(--gold) 38%, transparent);
 
   /* Shadows */
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
-  --shadow-gold: 0 4px 20px rgba(212, 175, 55, 0.15);
+  --shadow-md: 0 6px 0 #25112f;
+  --shadow-lg: 0 9px 0 var(--side);
+  --shadow-gold: var(--btn-lift-hover);
 
   /* Superfici semitrasparenti sopra lo sfondo animato */
-  --nav-bg: rgba(10, 10, 10, 0.6);
-  --nav-bg-solid: rgba(10, 10, 10, 0.92);
-  --menu-bg: rgba(10, 10, 10, 0.98);
-  --section-tint: rgba(17, 17, 17, 0.55);
-  --footer-bg: rgba(15, 15, 15, 0.85);
-  --hover-tint: rgba(255, 255, 255, 0.05);
-  --vignette: rgba(0, 0, 0, 0.45);
+  --nav-bg: rgba(58,31,79,.86);
+  --nav-bg-solid: rgba(58, 31, 79, 0.96);
+  --menu-bg: #3a1f4f;
+  --section-tint: rgba(87,52,115,.4);
+  --footer-bg: rgba(45,22,62,.94);
+  --hover-tint: rgba(255,255,255,.09);
+  --vignette: rgba(20,5,30,.4);
   color-scheme: dark;
 
   /* Typography */
-  --font-display: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
-  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-display: 'Fredoka Variable', 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Nunito Variable', 'Nunito', system-ui, sans-serif;
 
   /* Scala tipografica unica: le misure grandi si adattano allo schermo (clamp) */
   --text-xs: 0.8125rem;   /* etichette, tag, badge */
@@ -82,51 +84,62 @@
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Radius */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-sm: 14px;
+  --radius-md: 16px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-btn: 14px;
+  --radius-pill: 12px;
+  --radius-icon: 14px;
+  --radius-nav: 20px;
+
+  /* Colori e spessore dei blocchi (card, pulsanti, riquadri delle icone) */
+  --on-accent: #3a1f4f; /* testo sopra --gold */
+  --chip-bg: #4d2d67;
+  --side: #25112f;
+  --card-border: 2px solid #6b438a;
+  --btn-side: #a57c08;
+  --btn-lift: 0 5px 0 var(--btn-side);
+  --btn-lift-hover: 0 7px 0 var(--btn-side);
 }
 
 /* ---------- Tema chiaro ---------- */
 :root[data-theme='light'] {
-  --bg-primary: #ebe7dd;
-  --bg-secondary: #e3dfd3;
-  --bg-tertiary: #d9d3c4;
-  --bg-card: #f2efe7;
-  --bg-card-hover: #f5f2eb;
-  --bg-surface: #e6e2d7;
+  --bg-primary: #ffdc5e;
+  --bg-secondary: #ffd544;
+  --bg-tertiary: #ffeeb0;
+  --bg-card: #fffdf5;
+  --bg-card-hover: #fff;
+  --bg-surface: #ffdc5e;
 
-  --text-primary: #1f1d19;
-  --text-secondary: #4a4740;
-  --text-muted: #5c5850;
-  --text-white: #121110;
+  --text-primary: #34203f;
+  --text-secondary: #54405e;
+  --text-muted: #5d4a66;
+  --text-white: #34203f;
 
-  /* fondo caldo e attenuato, non bianco pieno: meno abbagliante */
-  /* oro più scuro per restare leggibile sul fondo chiaro */
-  --gold: #7a5d0c;
-  --gold-light: #9c7a16;
-  --gold-dark: #634b06;
-  --gold-glow: rgba(143, 111, 18, 0.22);
-  --gold-subtle: rgba(143, 111, 18, 0.08);
+  --gold: #a81226;
+  --gold-light: #ee3f46;
+  --gold-dark: #7e0b1a;
 
-  --border-subtle: rgba(0, 0, 0, 0.07);
-  --border-medium: rgba(0, 0, 0, 0.14);
-  --border-gold: rgba(143, 111, 18, 0.35);
+  --border-subtle: rgba(52,32,63,.14);
+  --border-medium: rgba(52,32,63,.28);
+  --shadow-md: 0 6px 0 #d9992a;
 
-  --shadow-sm: 0 1px 3px rgba(60, 50, 20, 0.08);
-  --shadow-md: 0 4px 16px rgba(60, 50, 20, 0.1);
-  --shadow-lg: 0 8px 32px rgba(60, 50, 20, 0.14);
-  --shadow-gold: 0 4px 20px rgba(143, 111, 18, 0.15);
-
-  --nav-bg: rgba(235, 231, 221, 0.72);
-  --nav-bg-solid: rgba(235, 231, 221, 0.95);
-  --menu-bg: rgba(235, 231, 221, 0.98);
-  --section-tint: rgba(242, 239, 231, 0.5);
-  --footer-bg: rgba(227, 223, 211, 0.92);
-  --hover-tint: rgba(0, 0, 0, 0.05);
-  --vignette: rgba(110, 90, 45, 0.14);
+  --nav-bg: rgba(255,232,150,.9);
+  --nav-bg-solid: rgba(255, 232, 150, 0.97);
+  --menu-bg: #ffdc5e;
+  --section-tint: rgba(255,200,40,.45);
+  --footer-bg: rgba(255,205,60,.94);
+  --hover-tint: rgba(52,32,63,.08);
+  --vignette: rgba(190,110,0,.14);
   color-scheme: light;
+  --on-accent: #fff;
+  --chip-bg: #fffdf5;
+  --side: #d9992a;
+  --card-border: 2px solid #f0b93a;
+  --btn-side: #6d0815;
+  --btn-lift: 0 5px 0 var(--btn-side);
+  --btn-lift-hover: 0 7px 0 var(--btn-side);
 }
 
 /* cambio di tema morbido */
@@ -212,7 +225,7 @@ button {
 /* ---------- Selection ---------- */
 ::selection {
   background: var(--gold);
-  color: var(--bg-primary);
+  color: var(--on-accent);
 }
 
 /* ---------- Utility Classes ---------- */
@@ -229,7 +242,7 @@ button {
 .section-title {
   font-family: var(--font-display);
   font-size: var(--text-3xl);
-  font-weight: 800;
+  font-weight: 650;
   color: var(--text-white);
   margin-bottom: 12px;
   position: relative;
@@ -242,9 +255,9 @@ button {
   bottom: -8px;
   left: 0;
   width: 60px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--gold), transparent);
-  border-radius: 2px;
+  height: 7px;
+  background: var(--gold);
+  border-radius: 9px;
 }
 
 .spin-title .spin-word {
@@ -302,7 +315,7 @@ button {
   35% { opacity: 1; }
   100% { opacity: 1; transform: perspective(500px) rotateY(0) translateX(0); }
 }
-/* la riga dorata sotto il titolo si allunga quando le lettere sono al loro posto */
+/* la riga colorata sotto il titolo si allunga quando le lettere sono al loro posto */
 .section-title.spin-title::after {
   transform: scaleX(0);
   transform-origin: left;
@@ -336,8 +349,9 @@ button {
 /* ---------- Card Component ---------- */
 .glass-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  border: var(--card-border);
   border-radius: var(--radius-lg);
+  box-shadow: 0 9px 0 var(--side); /* spessore del blocco */
   padding: var(--space-card);
   transition:
     background-color 0.4s var(--ease-smooth),
@@ -348,17 +362,7 @@ button {
   overflow: hidden;
 }
 
-.glass-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
-}
-
-/* Le card informative reagiscono appena al mouse; il sollevamento dorato è solo per quelle cliccabili */
+/* Le card informative reagiscono appena al mouse; il sollevamento è solo per quelle cliccabili */
 .glass-card:hover {
   border-color: var(--border-medium);
 }
@@ -367,7 +371,7 @@ button {
 a.glass-card:hover {
   background: var(--bg-card-hover);
   border-color: var(--border-gold);
-  box-shadow: var(--shadow-gold);
+  box-shadow: 0 14px 0 var(--side);
   transform: translateY(-4px);
 }
 
@@ -377,12 +381,13 @@ a.glass-card:hover {
   align-items: center;
   gap: 8px;
   padding: 12px 28px;
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: var(--bg-primary);
+  background: var(--gold);
+  color: var(--on-accent);
   font-weight: 600;
   font-size: var(--text-md);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  border-radius: var(--radius-btn);
+  box-shadow: var(--btn-lift);
   transition:
     background-color 0.3s var(--ease-smooth),
     box-shadow 0.3s var(--ease-smooth),
@@ -391,8 +396,7 @@ a.glass-card:hover {
 }
 
 .btn-gold:hover {
-  background: linear-gradient(135deg, var(--gold-light), var(--gold));
-  box-shadow: var(--shadow-gold);
+  box-shadow: var(--btn-lift-hover);
   transform: translateY(-2px);
 }
 
@@ -401,12 +405,13 @@ a.glass-card:hover {
   align-items: center;
   gap: 8px;
   padding: 12px 28px;
-  background: transparent;
+  background: var(--bg-card);
   color: var(--gold);
   font-weight: 600;
   font-size: var(--text-md);
-  border: 1px solid var(--border-gold);
-  border-radius: var(--radius-sm);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--btn-lift);
   transition:
     background-color 0.3s var(--ease-smooth),
     border-color 0.3s var(--ease-smooth),
@@ -417,9 +422,8 @@ a.glass-card:hover {
 }
 
 .btn-outline:hover {
-  background: var(--gold-subtle);
-  border-color: var(--gold);
-  box-shadow: var(--shadow-gold);
+  background: var(--bg-card-hover);
+  box-shadow: var(--btn-lift-hover);
   transform: translateY(-2px);
 }
 
@@ -434,7 +438,6 @@ a.glass-card:hover {
   padding: 120px 0 60px;
   text-align: center;
   position: relative;
-  background: radial-gradient(ellipse 50% 50% at 50% 100%, rgba(212, 175, 55, 0.04), transparent);
 }
 
 .hero-badge {
@@ -444,7 +447,7 @@ a.glass-card:hover {
   padding: 8px 20px;
   background: var(--gold-subtle);
   border: 1px solid var(--border-gold);
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   color: var(--gold);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -459,7 +462,7 @@ a.glass-card:hover {
 .page-title {
   font-family: var(--font-display);
   font-size: var(--text-4xl);
-  font-weight: 900;
+  font-weight: 650;
   color: var(--text-white);
   margin-bottom: 16px;
   letter-spacing: -0.5px;
@@ -516,7 +519,7 @@ a.glass-card:hover {
 /* ---------- Pulse glow ---------- */
 @keyframes pulseGlow {
   0%, 100% { box-shadow: 0 0 5px var(--gold-glow); }
-  50% { box-shadow: 0 0 20px var(--gold-glow), 0 0 40px rgba(212, 175, 55, 0.1); }
+  50% { box-shadow: 0 0 20px var(--gold-glow), 0 0 40px color-mix(in srgb, var(--gold) 10%, transparent); }
 }
 
 /* ---------- Responsive ---------- */
@@ -557,7 +560,7 @@ a.glass-card:hover {
   border-radius: inherit;
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 0%),
-    rgba(212, 175, 55, 0.09),
+    color-mix(in srgb, var(--gold) 9%, transparent),
     transparent 45%
   );
   opacity: 0;
@@ -591,7 +594,9 @@ a.glass-card:hover {
 
 .btn-gold:active,
 .btn-outline:active {
-  transform: translateY(0) scale(0.98);
+  /* il pulsante scende del suo spessore, come un tasto premuto */
+  transform: translateY(4px);
+  box-shadow: none;
 }
 
 /* ---------- Cambio pagina (View Transitions) ---------- */
@@ -655,7 +660,7 @@ a.glass-card:hover {
   z-index: 2000;
   padding: 10px 18px;
   background: var(--gold);
-  color: var(--bg-primary);
+  color: var(--on-accent);
   font-weight: 700;
   border-radius: var(--radius-sm);
   transform: translateY(-200%);

@@ -22,8 +22,8 @@ const contatti = useContattiStore()
 const fontData = (pkg, file) =>
   readFileSync(join(root, 'node_modules', '@fontsource-variable', pkg, 'files', file)).toString('base64')
 const FONT_FACES = [
-  ['Inter Variable', 'inter', 'inter-latin-wght-normal.woff2', '100 900'],
-  ['Outfit Variable', 'outfit', 'outfit-latin-wght-normal.woff2', '100 900']
+  ['Nunito Variable', 'nunito', 'nunito-latin-wght-normal.woff2', '200 1000'],
+  ['Fredoka Variable', 'fredoka', 'fredoka-latin-wght-normal.woff2', '300 700']
 ]
   .map(
     ([family, pkg, file, weight]) =>
@@ -65,28 +65,28 @@ function html(lang) {
 ${FONT_FACES}
   @page { size: A4; margin: 16mm 16mm 18mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Inter Variable', Arial, sans-serif; color: #1f1d19; font-size: 10pt; line-height: 1.55; }
+  body { font-family: 'Nunito Variable', Arial, sans-serif; color: #34203f; font-size: 10pt; line-height: 1.55; }
   a { color: inherit; text-decoration: none; }
   header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
-    padding-bottom: 14px; border-bottom: 2px solid #b08a1e; margin-bottom: 18px; }
-  .name { display: flex; align-items: center; gap: 8px; font-family: 'Outfit Variable', Arial, sans-serif; font-weight: 800; font-size: 26pt; line-height: 1; }
-  .logo { background: linear-gradient(135deg, #d4af37, #b8962e); color: #0a0a0a; padding: 4px 12px; border-radius: 8px; }
-  .role { margin-top: 8px; font-size: 12pt; font-weight: 600; color: #8f6f12; letter-spacing: 0.3px; }
-  .contacts { text-align: right; font-size: 9pt; color: #4a4740; line-height: 1.7; }
-  h2 { font-family: 'Outfit Variable', Arial, sans-serif; font-size: 13pt; font-weight: 800; color: #121110;
+    padding-bottom: 14px; border-bottom: 2px solid #a81226; margin-bottom: 18px; }
+  .name { display: flex; align-items: center; gap: 8px; font-family: 'Fredoka Variable', Arial, sans-serif; font-weight: 650; font-size: 26pt; line-height: 1; }
+  .logo { background: #a81226; color: #fff; padding: 4px 12px; border-radius: 8px; }
+  .role { margin-top: 8px; font-size: 12pt; font-weight: 600; color: #a81226; letter-spacing: 0.3px; }
+  .contacts { text-align: right; font-size: 9pt; color: #54405e; line-height: 1.7; }
+  h2 { font-family: 'Fredoka Variable', Arial, sans-serif; font-size: 13pt; font-weight: 650; color: #34203f;
     margin: 18px 0 8px; display: flex; align-items: center; gap: 8px; }
-  h2::before { content: ''; width: 14px; height: 14px; border-radius: 3px; background: linear-gradient(135deg, #d4af37, #8f6f12); }
-  p { color: #33312b; }
-  strong { color: #121110; }
-  .gold-text { color: #8f6f12; }
+  h2::before { content: ''; width: 14px; height: 14px; border-radius: 3px; background: #a81226; }
+  p { color: #45324f; }
+  strong { color: #34203f; }
+  .gold-text { color: #a81226; }
   .cat { margin-bottom: 10px; break-inside: avoid; }
-  h3 { font-size: 10.5pt; font-weight: 700; color: #8f6f12; text-transform: uppercase; letter-spacing: 0.6px; margin: 10px 0 4px; }
-  .skill { display: grid; grid-template-columns: 46mm 1fr; gap: 10px; padding: 5px 0; border-bottom: 1px solid #eee9dc; }
+  h3 { font-size: 10.5pt; font-weight: 700; color: #a81226; text-transform: uppercase; letter-spacing: 0.6px; margin: 10px 0 4px; }
+  .skill { display: grid; grid-template-columns: 46mm 1fr; gap: 10px; padding: 5px 0; border-bottom: 1px solid #f3e3b0; }
   .skill strong { font-weight: 600; }
-  .skill span { color: #4a4740; }
+  .skill span { color: #54405e; }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; }
-  .stack span { padding: 3px 10px; border: 1px solid #d9cfae; border-radius: 100px; font-size: 8.5pt; color: #4a4740; background: #fbf8ef; }
-  footer { margin-top: 22px; font-size: 8pt; color: #8a857a; text-align: center; }
+  .stack span { padding: 3px 10px; border: 1px solid #f0b93a; border-radius: 100px; font-size: 8.5pt; color: #54405e; background: #fff8e0; }
+  footer { margin-top: 22px; font-size: 8pt; color: #5d4a66; text-align: center; }
 </style>
 </head>
 <body>

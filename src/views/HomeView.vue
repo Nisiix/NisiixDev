@@ -301,6 +301,26 @@ const stack = ['Visual Basic 6', 'C#', '.NET', 'JavaScript', 'Vue.js', 'Java']
   50% { transform: translateY(6px); opacity: 1; }
 }
 
+/* Le card prendono a turno il colore dei cubi: riquadro dell'icona e spessore */
+:is(.about-grid, .activities-grid, .hobbies-grid) > .glass-card {
+  --cube: #d6303a;
+  --cube-side: #94121f;
+  --on-cube: #fff;
+  --side: #b91f2b;
+}
+
+:is(.about-grid, .activities-grid, .hobbies-grid) > .glass-card:nth-child(3n + 2) {
+  --cube: #2f6bf2;
+  --cube-side: #123893;
+  --side: #1b49b8;
+}
+
+:is(.about-grid, .activities-grid, .hobbies-grid) > .glass-card:nth-child(3n) {
+  --cube: #17803f;
+  --cube-side: #0b5a30;
+  --side: #127340;
+}
+
 /* ============ ABOUT ME ============ */
 .section-header {
   margin-bottom: 48px;
@@ -324,10 +344,10 @@ const stack = ['Visual Basic 6', 'C#', '.NET', 'JavaScript', 'Vue.js', 'Java']
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--gold-subtle);
-  border: 1px solid var(--border-gold);
-  border-radius: 14px;
-  color: var(--gold);
+  background: var(--cube, var(--gold));
+  border-radius: var(--radius-icon);
+  box-shadow: 0 4px 0 var(--cube-side, var(--btn-side));
+  color: var(--on-cube, var(--on-accent));
   font-size: 1.3rem;
 }
 
@@ -346,13 +366,13 @@ const stack = ['Visual Basic 6', 'C#', '.NET', 'JavaScript', 'Vue.js', 'Java']
   color: var(--gold);
   background: var(--gold-subtle);
   border: 1px solid var(--border-gold);
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
 }
 
 .about-card-title {
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-white);
 }
 
@@ -388,7 +408,7 @@ const stack = ['Visual Basic 6', 'C#', '.NET', 'JavaScript', 'Vue.js', 'Java']
 .activity-title {
   font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-white);
   margin-bottom: 8px;
 }
@@ -405,9 +425,10 @@ const stack = ['Visual Basic 6', 'C#', '.NET', 'JavaScript', 'Vue.js', 'Java']
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--gold-subtle);
-  border-radius: 12px;
-  color: var(--gold);
+  background: var(--cube);
+  border-radius: var(--radius-icon);
+  box-shadow: 0 4px 0 var(--cube-side);
+  color: var(--on-cube);
   font-size: 1.2rem;
   flex-shrink: 0;
 }
@@ -437,7 +458,7 @@ const stack = ['Visual Basic 6', 'C#', '.NET', 'JavaScript', 'Vue.js', 'Java']
 .hobby-title {
   font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-white);
   margin-bottom: 12px;
 }
@@ -470,7 +491,7 @@ const stack = ['Visual Basic 6', 'C#', '.NET', 'JavaScript', 'Vue.js', 'Java']
 .contact-email-link {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-white);
   overflow-wrap: anywhere;
   background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 2px no-repeat;
@@ -491,7 +512,7 @@ const stack = ['Visual Basic 6', 'C#', '.NET', 'JavaScript', 'Vue.js', 'Java']
 }
 
 .btn-copy.copied {
-  color: var(--bg-primary);
+  color: var(--on-accent);
   background: var(--gold);
   border-color: var(--gold);
 }

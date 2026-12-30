@@ -7,7 +7,7 @@
         <span class="logo-text-dev">Dev</span>
       </router-link>
 
-      <!-- Voci del menu (desktop): una pillola dorata scivola sotto la voce attiva o quella sotto il mouse -->
+      <!-- Voci del menu (desktop): una pillola colorata scivola sotto la voce attiva o quella sotto il mouse -->
       <nav class="nav-links" ref="linksEl" :aria-label="$t('nav.main')" @mouseleave="hovered = null">
         <span
           class="nav-pill"
@@ -288,7 +288,7 @@ onUnmounted(() => {
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   border-color: var(--border-medium);
-  border-radius: 999px;
+  border-radius: var(--radius-nav);
   box-shadow: var(--shadow-md);
 }
 
@@ -317,18 +317,14 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   padding: 0.25em 0.6em;
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: var(--bg-primary);
+  background: var(--gold);
+  color: var(--on-accent);
   font-size: 0.87em;
   font-weight: 800;
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
   margin-right: 8px;
   transition: transform 0.3s var(--ease-bounce), border-radius 0.4s var(--ease-smooth);
   letter-spacing: 0.5px;
-}
-
-.scrolled .logo-icon {
-  border-radius: 999px;
 }
 
 .logo:hover .logo-icon {
@@ -356,7 +352,7 @@ onUnmounted(() => {
   color: var(--text-secondary);
   font-size: var(--text-md);
   font-weight: 500;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   transition: color 0.3s var(--ease-smooth);
 }
 
@@ -376,7 +372,7 @@ onUnmounted(() => {
   left: 0;
   background: var(--gold-subtle);
   border: 1px solid var(--border-gold);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   opacity: 0;
   pointer-events: none;
 }
@@ -413,7 +409,7 @@ onUnmounted(() => {
   align-items: center;
   padding: 3px;
   border: 1px solid var(--border-medium);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .nav-prefs-sep {
@@ -427,18 +423,19 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   padding: 9px 20px;
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: var(--bg-primary);
+  background: var(--gold);
+  color: var(--on-accent);
+  box-shadow: var(--btn-lift);
   font-size: var(--text-sm);
   font-weight: 600;
   white-space: nowrap;
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   transition: 0.3s var(--ease-smooth);
   transition-property: box-shadow, transform;
 }
 
 .nav-cta:hover {
-  box-shadow: var(--shadow-gold);
+  box-shadow: var(--btn-lift-hover);
   transform: translateY(-1px);
 }
 
@@ -451,7 +448,7 @@ onUnmounted(() => {
   gap: 6px;
   min-width: var(--tap);
   min-height: var(--tap);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .hamburger-line {
@@ -577,7 +574,7 @@ onUnmounted(() => {
   justify-content: center;
   min-height: 52px;
   font-size: var(--text-base);
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
 }
 
 /* entrata a cascata delle voci */

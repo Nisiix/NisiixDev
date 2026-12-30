@@ -266,7 +266,7 @@ onUnmounted(() => {
 .snap-chip {
   display: inline-block;
   perspective: 600px;
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -341,9 +341,9 @@ onUnmounted(() => {
   justify-content: center;
   gap: 8px;
   padding: 8px 20px;
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-gold);
-  background: var(--gold-subtle);
+  background: var(--chip-bg);
   color: var(--gold);
   font-size: 0.88rem;
   font-weight: 600;
@@ -404,7 +404,7 @@ onUnmounted(() => {
 }
 
 /* ---- suggerimento: "passa qui sopra" ----
-   ogni 6 s un riflesso dorato attraversa la chip, un cursore fantasma entra dal basso a
+   ogni 6 s un riflesso colorato attraversa la chip, un cursore fantasma entra dal basso a
    destra, "tocca" la chip (anello) e lei accenna mezzo giro, come fa all'hover vero */
 .chip-hint {
   position: absolute;

@@ -124,10 +124,10 @@ const cvCurrent = computed(() => cvUrl(locale.value))
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--gold-subtle);
-  border: 1px solid var(--border-gold);
-  border-radius: 12px;
-  color: var(--gold);
+  background: var(--gold);
+  border-radius: var(--radius-icon);
+  box-shadow: 0 4px 0 var(--btn-side);
+  color: var(--on-accent);
   font-size: 1.2rem;
 }
 
@@ -139,7 +139,7 @@ const cvCurrent = computed(() => cvUrl(locale.value))
 .category-title {
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-white);
 }
 
@@ -164,7 +164,7 @@ const cvCurrent = computed(() => cvUrl(locale.value))
 .skill-name {
   font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-white);
 }
 
@@ -181,7 +181,6 @@ const cvCurrent = computed(() => cvUrl(locale.value))
   align-items: flex-start;
   margin-bottom: 60px;
   border-color: var(--border-gold);
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.03), var(--bg-card));
 }
 
 .spec-icon {
@@ -190,9 +189,10 @@ const cvCurrent = computed(() => cvUrl(locale.value))
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  border-radius: 14px;
-  color: var(--bg-primary);
+  background: var(--gold);
+  border-radius: var(--radius-icon);
+  box-shadow: 0 4px 0 var(--btn-side);
+  color: var(--on-accent);
   font-size: 1.3rem;
   flex-shrink: 0;
 }
@@ -200,7 +200,7 @@ const cvCurrent = computed(() => cvUrl(locale.value))
 .spec-title {
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-white);
   margin-bottom: 12px;
 }
@@ -219,7 +219,7 @@ const cvCurrent = computed(() => cvUrl(locale.value))
 .tech-stack-title {
   font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-white);
   margin-bottom: 24px;
 }
@@ -235,7 +235,7 @@ const cvCurrent = computed(() => cvUrl(locale.value))
   padding: 8px 18px;
   background: var(--bg-tertiary);
   border: 1px solid var(--border-subtle);
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   color: var(--text-secondary);
   font-size: var(--text-sm);
   font-weight: 500;

@@ -23,7 +23,7 @@ export const messages = {
       curriculum: 'Curriculum di Nisiix Dev: competenze in Visual Basic 6, C#, JavaScript, Vue.js, Express.js e Java. Scaricabile in PDF.',
       projects: 'Progetti di Nisiix Dev: Todo Doto, app desktop per gestire roadmap di progetto, e Tradermon, gioco educativo sugli investimenti.',
       notFound: 'La pagina che cerchi non esiste.',
-      ogImageAlt: 'NISIIX scritto con blocchi 3D dorati su una griglia scura'
+      ogImageAlt: 'NISIIX scritto con cubi giocattolo 3D colorati su una griglia melanzana'
     },
     titles: {
       home: 'Home — Nisiix Dev',
@@ -151,7 +151,7 @@ export const messages = {
       curriculum: "Nisiix Dev's CV: skills in Visual Basic 6, C#, JavaScript, Vue.js, Express.js and Java. Available as a PDF download.",
       projects: 'Projects by Nisiix Dev: Todo Doto, a desktop app for project roadmaps, and Tradermon, an educational investing game.',
       notFound: 'The page you are looking for does not exist.',
-      ogImageAlt: 'NISIIX written with golden 3D blocks on a dark grid'
+      ogImageAlt: 'NISIIX written with colourful 3D toy blocks on an aubergine grid'
     },
     titles: {
       home: 'Home — Nisiix Dev',
